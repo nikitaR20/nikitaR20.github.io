@@ -1,0 +1,48 @@
+# --- OS clutter ---
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# --- Editors ---
+# Visual Studio's hidden folder (FileContentIndex, v17/v18 layout files with local paths)
+.vs/
+*.suo
+*.user
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Secrets (never commit) ---
+.env
+.env.*
+
+# --- Python virtual environments ---
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.pyc
+pip-log.txt
+
+# --- Other tooling ---
+node_modules/
+*.log
+
+# --- Raw video recordings ---
+# Only the compressed .mp4 files in videos/ should be committed.
+# These keep large originals (screen recordings, exports) out of the repo.
+*.mov
+*.mkv
+*.avi
+*.webm
+*-raw.mp4
+*-original.mp4
+raw/
+recordings/
