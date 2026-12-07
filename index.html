@@ -176,6 +176,22 @@ h2.title{font-family:var(--display);font-size:clamp(1.8rem,4vw,3rem);font-weight
 .projlinks a:hover{background:var(--navy-3);border-color:var(--slate)}
 .projlinks a.live{color:var(--amber);border-color:rgba(232,162,74,.4)}
 
+/* ---------- demo video (click to load) ---------- */
+.demo{position:relative;aspect-ratio:16/9;margin:0 0 1.1rem;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--navy-3)}
+.demo video,.demo iframe{display:block;width:100%;height:100%;border:0;background:#000}
+.demo-play{
+  position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;
+  border:0;cursor:pointer;color:var(--bone);font:inherit;
+  background:var(--navy-3) center top/cover no-repeat;
+}
+.demo-play::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,27,46,.15),rgba(11,27,46,.7));transition:background .25s}
+.demo-play:hover::before{background:linear-gradient(180deg,rgba(11,27,46,.05),rgba(11,27,46,.55))}
+.demo-icon{position:relative;width:54px;height:54px;border-radius:50%;background:var(--amber);display:grid;place-items:center;transition:transform .2s}
+.demo-icon::after{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--navy)}
+.demo-play:hover .demo-icon{transform:scale(1.07)}
+.demo-label{position:relative;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.demo-msg{display:grid;place-items:center;height:100%;margin:0;font-family:var(--mono);font-size:.75rem;color:var(--slate)}
+
 /* ---------- screenshot carousel (ready to use) ---------- */
 .shots{position:relative;margin:0 0 1.1rem}
 .shots-track{display:flex;gap:.6rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:8px;scrollbar-width:none}
@@ -400,8 +416,51 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       </div>
 
       <div class="projects">
-
         <!-- CHECK: confirm every repo slug matches your actual repos -->
+        <article class="project">
+          <div class="deploy"><i></i> Benchmark results · nikitaR20.github.io/rag-comparison</div>
+          <h3>RAG evaluation &amp; comparison tool</h3>
+          <!-- DEMO VIDEO: put the file at videos/rag-comparison.mp4 (poster image optional) -->
+          <div class="demo" data-src="videos/rag-comparison.mp4" data-poster="videos/rag-comparison.jpg">
+            <button class="demo-play" aria-label="Play demo video: RAG evaluation and comparison tool">
+              <span class="demo-icon" aria-hidden="true"></span><span class="demo-label">Watch demo</span>
+            </button>
+          </div>
+          <p>
+            A harness that compares embedding models and vector databases head to head on
+            <b>retrieval quality, query latency and indexing cost</b>. It's a QA tool in disguise:
+            the hard part was defining what "correct retrieval" means precisely enough to score it
+            consistently across runs.
+          </p>
+          <ul class="stack"><li>Python</li><li>Claude API</li><li>Vector DBs</li><li>Benchmarking</li></ul>
+          <div class="projlinks">
+            <a class="live" href="https://nikitaR20.github.io/rag-comparison">View results →</a>
+            <a href="https://github.com/nikitaR20/rag-comparison">Source</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="deploy offline"><i></i> FastAPI service · demo video &amp; source</div>
+          <h3>Health claims AI solution</h3>
+          <!-- DEMO VIDEO: put the file at videos/health-claims.mp4 (poster image optional) -->
+          <div class="demo" data-src="videos/health-claims.mp4" data-poster="videos/health-claims.jpg">
+            <button class="demo-play" aria-label="Play demo video: Health claims AI solution">
+              <span class="demo-icon" aria-hidden="true"></span><span class="demo-label">Watch demo</span>
+            </button>
+          </div>
+          <p>
+            A medical claims system that suggests ICD/CPT codes from clinical diagnosis text,
+            reaching <b>80%+ categorization accuracy</b>. I owned UAT validation, accuracy
+            benchmarking and requirements traceability across messy healthcare claims data,
+            and surfaced the data anomalies and logic gaps that were capping accuracy.
+          </p>
+          <ul class="stack"><li>FastAPI</li><li>PostgreSQL</li><li>Claude API</li><li>Traceability</li></ul>
+          <div class="projlinks">
+            <a href="https://github.com/nikitaR20/health-claims-ai">Source</a>
+          </div>
+        </article>
+
+      
         <article class="project">
           <div class="deploy"><i></i> Playwright report · nikitaR20.github.io/saucedemo-automation</div>
           <h3>SauceDemo E2E automation framework</h3>
@@ -431,22 +490,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
         </article>
 
         <article class="project">
-          <div class="deploy"><i></i> Benchmark results · nikitaR20.github.io/rag-comparison</div>
-          <h3>RAG evaluation &amp; comparison tool</h3>
-          <p>
-            A harness that compares embedding models and vector databases head to head on
-            <b>retrieval quality, query latency and indexing cost</b>. It's a QA tool in disguise:
-            the hard part was defining what "correct retrieval" means precisely enough to score it
-            consistently across runs.
-          </p>
-          <ul class="stack"><li>Python</li><li>Claude API</li><li>Vector DBs</li><li>Benchmarking</li></ul>
-          <div class="projlinks">
-            <a class="live" href="https://nikitaR20.github.io/rag-comparison">View results →</a>
-            <a href="https://github.com/nikitaR20/rag-comparison">Source</a>
-          </div>
-        </article>
-
-        <article class="project">
           <div class="deploy offline"><i></i> browser extension · source &amp; walkthrough</div>
           <h3>Real-time fact checker extension</h3>
           <p>
@@ -462,19 +505,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
         </article>
 
         <article class="project">
-          <div class="deploy offline"><i></i> FastAPI service · source &amp; write-up</div>
-          <h3>Health claims AI solution</h3>
+          <div class="deploy offline"><i></i> demo video · source</div>
+          <h3>Disney project</h3>
+          <!-- DEMO VIDEO: put the file at videos/disney.mp4 (poster image optional) -->
+          <div class="demo" data-src="videos/disney.mp4" data-poster="videos/disney.jpg">
+            <button class="demo-play" aria-label="Play demo video: Disney project">
+              <span class="demo-icon" aria-hidden="true"></span><span class="demo-label">Watch demo</span>
+            </button>
+          </div>
           <p>
-            A medical claims system that suggests ICD/CPT codes from clinical diagnosis text,
-            reaching <b>80%+ categorization accuracy</b>. I owned UAT validation, accuracy
-            benchmarking and requirements traceability across messy healthcare claims data,
-            and surfaced the data anomalies and logic gaps that were capping accuracy.
+            One or two sentences on what the system does, then what you tested and the
+            <b>result you are proudest of</b>.
           </p>
-          <ul class="stack"><li>FastAPI</li><li>PostgreSQL</li><li>Claude API</li><li>Traceability</li></ul>
+          <ul class="stack"><li>Tool</li><li>Tool</li><li>Tool</li></ul>
           <div class="projlinks">
-            <a href="https://github.com/nikitaR20/health-claims-ai">Source</a>
+            <a href="https://github.com/nikitaR20/disney-project">Source</a>
           </div>
         </article>
+
 
       </div>
     </div>
@@ -588,6 +636,41 @@ const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
 }, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Demo videos: nothing downloads until the visitor clicks play.
+// Self-hosted:  data-src="videos/name.mp4"
+// YouTube:      data-youtube="VIDEO_ID"   (use instead of data-src)
+document.querySelectorAll('.demo').forEach(box => {
+  const btn = box.querySelector('.demo-play');
+  const { src, youtube, poster } = box.dataset;
+  if (poster) {
+    const probe = new Image();
+    probe.onload = () => { btn.style.backgroundImage = `url("${poster}")`; };
+    probe.src = poster;
+  }
+  btn.addEventListener('click', () => {
+    let el;
+    if (youtube) {
+      el = document.createElement('iframe');
+      el.src = `https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&rel=0`;
+      el.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      el.allowFullscreen = true;
+      el.title = btn.getAttribute('aria-label');
+    } else {
+      el = document.createElement('video');
+      el.controls = true;
+      el.autoplay = true;
+      el.playsInline = true;
+      if (poster) el.poster = poster;
+      el.addEventListener('error', () => {
+        box.innerHTML = '<p class="demo-msg">Video couldn’t load.</p>';
+      });
+      el.src = src;
+    }
+    box.replaceChildren(el);
+    el.focus();
+  });
+});
 
 document.querySelectorAll('.shots').forEach(box => {
   const track = box.querySelector('.shots-track');
